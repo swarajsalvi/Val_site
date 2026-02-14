@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background: linear-gradient(180deg,#ff8fab,#ff4d6d);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CARD */
+.card{
+  width:340px;
+  background:#fff;
+  border-radius:22px;
+  padding:25px 20px 30px;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,0.15);
+  animation:fade .5s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+img{
+  width:160px;
+  margin-bottom:10px;
+}
+
+h1{
+  color:#ff4d6d;
+  font-size:24px;
+  margin-bottom:6px;
+}
+
+.sub{
+  color:#777;
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+/* BUTTON */
+.btn{
+  border:none;
+  padding:11px 22px;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  margin:6px;
+}
+
+.yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+.no{
+  background:#eee;
+}
+
+/* REASONS LIST */
+.reason{
+  background:#ffe5ec;
+  padding:12px;
+  border-radius:14px;
+  margin:8px 0;
+  font-size:14px;
+}
+
+/* 💗 Floating Hearts */
+.hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp linear forwards;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(-110vh) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* 💘 Loader */
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg,#ff8fab,#ff4d6d);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loader-content {
+  text-align: center;
+  color: white;
+  font-size: 18px;
+}
+
+.loader-heart {
+  font-size: 48px;
+  animation: heartbeat 1s infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- 💘 Love Loading Screen -->
+<div id="loader">
+  <div class="loader-content">
+    <div class="loader-heart">💗</div>
+    <p>Loading love...</p>
+  </div>
+</div>
+
+
+<div class="hearts" id="hearts"></div>
+
+
+<div id="app"></div>
+
+<script>
+const app=document.getElementById("app");
+
+/* SCREEN 1 */
+function screen1(){
+app.innerHTML=`
+<div class="card">
+
+<img src="gif3.gif" alt="hug" style="width:160px;margin-bottom:10px;">
+<h1>Will you be my Valentine? 💗</h1>
+<div class="sub">Think carefully 🥺</div>
+<button class="btn yes" onclick="screen2()">Yes 💖</button>
+<button class="btn no" id="noBtn">No 😢</button>
+</div>
+`;
+
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter",()=>{
+  noBtn.style.position="relative";
+  noBtn.style.left=Math.random()*120-60+"px";
+});
+}
+
+/* SCREEN 2 */
+function screen2(){
+app.innerHTML=`
+<div class="card">
+<h1>Reasons Why I Love You 💞</h1>
+
+<div class="reason">❤️ Your beautiful smile</div>
+<div class="reason">🌸 Your kindness and care</div>
+<div class="reason">🌅 You understand me deeply</div>
+<div class="reason">🧸 You're my safe place</div>
+<div class="reason">✨ You make life magical</div>
+
+<button class="btn yes" onclick="screen3()">One Hug? 🤗</button>
+</div>
+`;
+}
+
+/* SCREEN 3 */
+function screen3(){
+app.innerHTML=`
+<div class="card">
+<img src="hug.gif.gif" alt="hug" style="width:160px;margin-bottom:10px;">
+
+<h1>My Valentine Promise 💝</h1>
+<p style="font-size:14px;color:#666;margin:10px 0 20px">
+I promise to care for you,<br>
+to make you smile even on hard days,<br>
+and to love you more with every heartbeat 💗
+</p>
+<button class="btn yes" onclick="screen4()">Final Surprise 🎁</button>
+</div>
+`;
+}
+
+/* SCREEN 4 */
+function screen4(){
+confetti({particleCount:200,spread:90});
+
+app.innerHTML=`
+<div class="card">
+<h1>Happy Valentine’s Day 💘</h1>
+<img src="hug2.gif" alt="hug" style="width:160px;margin-bottom:10px;">
+</div>
+`;
+}
+
+screen1();
+
+/* 💗 Floating hearts generator */
+const heartsContainer = document.getElementById("hearts");
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  heart.style.fontSize = (14 + Math.random() * 18) + "px";
+
+  heartsContainer.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 7000);
+}
+
+/* continuous hearts */
+setInterval(createHeart, 500);
+
+/* 💘 Hide loader after page ready */
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const loader = document.getElementById("loader");
+    loader.style.opacity = "0";
+    loader.style.transition = "0.5s";
+    
+    setTimeout(() => {
+      loader.style.display = "none";
+    }, 500);
+  }, 1800); // ⏳ loading time (you can change)
+});
+
+
+</script>
+
+</body>
+</html>
